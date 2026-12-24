@@ -42,7 +42,7 @@ python manage.py test               # (необязательно) тесты
 python manage.py runserver          # API: http://127.0.0.1:8000/api/
 
 # 3. Frontend (в новом терминале)
-cd ~/agro-fieldwork/frontend
+cd frontend
 npm install
 npm run dev                         # интерфейс: http://localhost:5173
 ```
@@ -74,5 +74,5 @@ npm run dev                         # интерфейс: http://localhost:5173
 - Выполнение наряда механизатором — успешно.
 - Регистрация списания материалов — успешно.
 - Автоматические тесты Django — 5 из 5 пройдены.
-- Время выполнения тестов — 9,270 секунды.
+- Время выполнения тестов — 3,445 секунды.
 - Итоговый результат — OK.
