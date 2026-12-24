@@ -1,0 +1,51 @@
+erDiagram
+  USER ||--|| PROFILE : has
+  CROP ||--o{ FIELD : "выращивается на"
+  FIELD ||--o{ WORK_ORDER : "обрабатывается по"
+  WORK_TYPE ||--o{ WORK_ORDER : "определяет"
+  MACHINE ||--o{ WORK_ORDER : "используется в"
+  USER ||--o{ WORK_ORDER : "автор"
+  USER ||--o{ WORK_ORDER : "исполнитель"
+  WORK_ORDER ||--o{ WORK_ORDER_MATERIAL : "содержит"
+  MATERIAL ||--o{ WORK_ORDER_MATERIAL : "расходуется в"
+  MATERIAL ||--o{ STOCK_MOVEMENT : "движется"
+  WORK_ORDER |o--o{ STOCK_MOVEMENT : "порождает"
+  PROFILE { int id PK
+    int user_id FK
+    string role }
+  CROP { int id PK
+    string name }
+  FIELD { int id PK
+    string name
+    decimal area_ha
+    int crop_id FK }
+  MACHINE { int id PK
+    string name
+    string reg_number
+    bool is_active }
+  MATERIAL { int id PK
+    string name
+    string unit
+    decimal stock
+    decimal max_rate_per_ha }
+  WORK_TYPE { int id PK
+    string name }
+  WORK_ORDER { int id PK
+    int field_id FK
+    int work_type_id FK
+    int machine_id FK
+    int author_id FK
+    int executor_id FK
+    datetime start_at
+    datetime end_at
+    string status
+    text manager_comment }
+  WORK_ORDER_MATERIAL { int id PK
+    int order_id FK
+    int material_id FK
+    decimal quantity }
+  STOCK_MOVEMENT { int id PK
+    int material_id FK
+    int order_id FK
+    decimal delta
+    datetime created_at }
