@@ -93,3 +93,156 @@ text(1170,720,"Справочники и журнал склада",16)
 
 save(1)
 print("DFD-0 создана в SVG и PNG.")
+
+# DFD-1
+from math import sqrt
+
+def store(x,y,w,h,name):
+    s.append(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" '
+        'fill="#edf3f8" stroke="#222" stroke-width="2"/>'
+    )
+    s.append(
+        f'<line x1="{x+42}" y1="{y}" x2="{x+42}" '
+        f'y2="{y+h}" stroke="#222" stroke-width="2"/>'
+    )
+    code, label = name.split(" ",1)
+    text(x+21,y+h/2+6,code,16)
+    text(x+42+(w-42)/2,y+h/2+6,label,18)
+
+start(1900,1800,"DFD-1. Декомпозиция системы")
+
+text(200,110,"Внешние сущности",20)
+text(950,110,"Процессы системы",20)
+text(1680,110,"Хранилища данных",20)
+
+def section(top, name, users, stores):
+    cy = top+180
+    rx, ry = 185, 140
+    process(950,cy,rx,ry,name)
+
+    def port(y,side):
+        return 950+side*rx*sqrt(1-((y-cy)/ry)**2)
+
+    def group(items,side):
+        count = len(items)
+        for i,(label,flows) in enumerate(items):
+            y = cy+(i-(count-1)/2)*100
+            x = 60 if side == -1 else 1530
+            w = 280 if side == -1 else 310
+            h = 74
+
+            if side == -1:
+                entity(x,y-h/2,w,h,label)
+            else:
+                store(x,y-h/2,w,h,label)
+
+            for j,(caption,incoming) in enumerate(flows):
+                yy = y+(j-(len(flows)-1)/2)*32
+                py = cy+(yy-cy)*0.78
+                px = port(py,side)
+                ex = x+w if side == -1 else x
+                mx = 590 if side == -1 else 1300
+                pts = [(ex,yy),(mx,yy),(mx,py),(px,py)]
+
+                if not incoming:
+                    pts.reverse()
+
+                arrow(*pts)
+                tx = (ex+mx)/2
+                text(tx,yy-9,caption,15)
+
+    group(users,-1)
+    group(stores,1)
+
+section(140,
+    "1. Проверить\nзаявку",
+    [
+        ("Агроном",[
+            ("Данные заявки",True),
+            ("Ошибки и статус",False)
+        ])
+    ],
+    [
+        ("D1 Справочники",[
+            ("Справочные данные",True)
+        ]),
+        ("D2 Наряды",[
+            ("Занятость техники",True),
+            ("Проверенная заявка",False)
+        ]),
+        ("D3 Материалы и склад",[
+            ("Нормы внесения",True)
+        ])
+    ])
+
+section(540,
+    "2. Согласовать\nзаявку",
+    [
+        ("Руководитель",[
+            ("Решение и комментарий",True),
+            ("Заявки и остатки",False)
+        ]),
+        ("Агроном",[
+            ("Статус и комментарий",False)
+        ])
+    ],
+    [
+        ("D2 Наряды",[
+            ("Заявки",True),
+            ("Статус заявки",False)
+        ]),
+        ("D3 Материалы и склад",[
+            ("Остатки",True)
+        ])
+    ])
+
+section(940,
+    "3. Выполнить наряд\nи списать материалы",
+    [
+        ("Механизатор",[
+            ("Начало и завершение работ",True),
+            ("Наряды, статусы, ошибки",False)
+        ])
+    ],
+    [
+        ("D2 Наряды",[
+            ("Данные нарядов",True),
+            ("Статус наряда",False)
+        ]),
+        ("D3 Материалы и склад",[
+            ("Остатки",True),
+            ("Новые остатки",False)
+        ]),
+        ("D4 Журнал склада",[
+            ("Движения материалов",False)
+        ])
+    ])
+
+section(1340,
+    "4. Вести\nсправочники",
+    [
+        ("Администратор",[
+            ("Данные справочников",True),
+            ("Справочники и журнал склада",False)
+        ])
+    ],
+    [
+        ("D1 Справочники",[
+            ("Справочные данные",True),
+            ("Изменения",False)
+        ]),
+        ("D3 Материалы и склад",[
+            ("Материалы",True),
+            ("Изменения",False)
+        ]),
+        ("D4 Журнал склада",[
+            ("Журнал движений",True)
+        ])
+    ])
+
+text(950,1740,
+    "Повторяющиеся обозначения относятся к одним и тем же сущностям и хранилищам.",17)
+
+save(2)
+print("DFD-1 создана в SVG и PNG.")
